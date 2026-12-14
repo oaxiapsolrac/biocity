@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1920" height="1080" viewBox="0 0 1920 1080">
+  <title>Gabarito de composição dos cômodos do BioCity</title>
+  <desc>Gabarito com margem de corte, área visual segura, área de interação e região reservada ao painel.</desc>
+  <defs>
+    <pattern id="grid" width="120" height="120" patternUnits="userSpaceOnUse">
+      <path d="M120 0H0v120" fill="none" stroke="#ffffff" stroke-width="2" opacity=".12"/>
+    </pattern>
+    <marker id="arrow" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 0 10 5 0 10Z" fill="#ffffff"/>
+    </marker>
+  </defs>
+
+  <rect width="1920" height="1080" fill="#263631"/>
+  <rect width="1920" height="1080" fill="url(#grid)"/>
+
+  <!-- Margens de possível corte -->
+  <path d="M0 0h1920v65H0Zm0 1015h1920v65H0ZM0 65h96v950H0Zm1824 0h96v950h-96Z" fill="#e85f5f" opacity=".38"/>
+
+  <!-- Área visual segura -->
+  <rect x="96" y="65" width="1728" height="950" rx="20" fill="#63c779" opacity=".08" stroke="#71e68c" stroke-width="5" stroke-dasharray="18 12"/>
+
+  <!-- Área principal de interação -->
+  <rect x="120" y="120" width="1260" height="860" rx="20" fill="#4eb8f0" opacity=".1" stroke="#6cc8f5" stroke-width="6"/>
+
+  <!-- Faixa de transição -->
+  <rect x="1380" y="30" width="60" height="1020" fill="#f6c95c" opacity=".28"/>
+
+  <!-- Painel reservado -->
+  <rect x="1440" y="30" width="450" height="1020" rx="28" fill="#9468d5" opacity=".3" stroke="#cfb4ff" stroke-width="6"/>
+
+  <!-- Horizonte e ponto de fuga -->
+  <line x1="0" y1="390" x2="1920" y2="390" stroke="#fff" stroke-width="4" stroke-dasharray="20 15" opacity=".72"/>
+  <circle cx="960" cy="390" r="14" fill="#fff"/>
+  <circle cx="960" cy="390" r="28" fill="none" stroke="#fff" stroke-width="4" opacity=".65"/>
+  <path d="M960 390 120 980M960 390 1380 980M960 390 1824 1015" fill="none" stroke="#fff" stroke-width="3" opacity=".34"/>
+
+  <!-- Medidas -->
+  <path d="M96 94h1728" stroke="#fff" stroke-width="3" marker-start="url(#arrow)" marker-end="url(#arrow)"/>
+  <path d="M1480 65v950" stroke="#fff" stroke-width="3" marker-start="url(#arrow)" marker-end="url(#arrow)"/>
+
+  <g fill="#fff" font-family="Arial, sans-serif" font-weight="700">
+    <text x="40" y="48" font-size="27">1920 × 1080 px · 16:9 · sRGB</text>
+    <text x="120" y="105" font-size="23">ÁREA VISUAL SEGURA</text>
+    <text x="145" y="158" font-size="25">ÁREA PRINCIPAL PARA OBJETOS CLICÁVEIS</text>
+    <text x="960" y="372" text-anchor="middle" font-size="22">HORIZONTE / PONTO DE FUGA SUGERIDO</text>
+    <text x="1665" y="86" text-anchor="middle" font-size="26">PAINEL TRANSLÚCIDO</text>
+    <text x="1665" y="119" text-anchor="middle" font-size="18">Sem hotspots ou conteúdo essencial</text>
+    <text x="1410" y="700" text-anchor="middle" font-size="16" transform="rotate(-90 1410 700)">FAIXA DE TRANSIÇÃO</text>
+    <text x="960" y="1038" text-anchor="middle" font-size="21">MARGEM VERMELHA: pode ser cortada em algumas telas</text>
+    <text x="960" y="85" text-anchor="middle" font-size="20">1728 px</text>
+    <text x="1510" y="550" text-anchor="middle" font-size="20" transform="rotate(-90 1510 550)">950 px</text>
+  </g>
+</svg>

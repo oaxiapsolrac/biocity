@@ -1,0 +1,298 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#496b4c">
+  <meta name="description" content="BioCity: uma aventura educativa para descobrir a bioeconomia no cotidiano da cidade.">
+  <title>BioCity — A bioeconomia mora aqui</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+  <script src="content/pt-BR.js" defer></script>
+  <script src="content/house.pt-BR.js" defer></script>
+  <script src="content/places.pt-BR.js" defer></script>
+  <script src="js/app.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#mapa-da-cidade">Ir para o mapa</a>
+
+  <div class="app-shell">
+    <header class="app-header">
+      <div class="brand-block">
+        <div class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 56 56">
+            <path d="M16 36c0-13 10-23 27-24 0 17-8 28-22 28" />
+            <path d="M13 43c7-11 15-18 27-25" />
+            <circle cx="13" cy="43" r="4" />
+          </svg>
+        </div>
+        <div>
+          <p class="eyebrow">Uma aventura pela cidade</p>
+          <h1>BioCity</h1>
+          <p class="brand-subtitle">A bioeconomia mora aqui.</p>
+        </div>
+      </div>
+
+      <div class="header-actions">
+        <button class="quiet-button" id="help-button" type="button" aria-label="Como jogar">
+          <span aria-hidden="true">?</span>
+          Como jogar
+        </button>
+        <div class="progress-pill" aria-live="polite">
+          <span class="pulse-dot" aria-hidden="true"></span>
+          <span id="progress-label">Escolha um lugar para visitar</span>
+        </div>
+      </div>
+    </header>
+
+    <main>
+      <section class="city-panel" aria-labelledby="city-heading">
+        <div class="map-toolbar">
+          <div>
+            <p class="toolbar-kicker">Mapa interativo</p>
+            <h2 id="city-heading">Qual lugar você quer visitar?</h2>
+          </div>
+          <!-- Cartão do lugar escolhido: fica fora da imagem para não cobrir o mapa -->
+          <article class="selection-card" id="selection-card" aria-live="polite">
+            <div class="selection-number" id="selection-number" aria-hidden="true">✦</div>
+            <div class="selection-copy">
+              <p class="selection-type" id="selection-type">Sua aventura começa aqui</p>
+              <h3 id="selection-title">Explore a BioCity</h3>
+              <p id="selection-description">Escolha uma construção para descobrir como a bioeconomia aparece no cotidiano.</p>
+              <button class="primary-button is-hidden" id="start-mission" type="button">Começar missão</button>
+            </div>
+          </article>
+          <p class="drag-hint"><span aria-hidden="true">↔</span> Em telas pequenas, arraste o mapa</p>
+        </div>
+
+        <!-- Mapa em imagem única de 1920 × 1080 px (ChatGPT, GPT-6); as áreas dos lugares são montadas por js/app.js -->
+        <div class="map-viewport" id="mapa-da-cidade" tabindex="0" role="region" aria-label="Mapa da BioCity com seis lugares para visitar; em telas pequenas, arraste para os lados">
+          <div class="map-stage" id="city-map">
+            <img class="map-image-art" src="assets/mapa/mapa_cidade_1920x1080.webp" alt="Mapa ilustrado da BioCity: casa, escola, mercado, biblioteca, praça e bairro ligados por ruas" draggable="false">
+
+            <div class="place-layer" id="place-layer" role="group" aria-label="Locais da cidade"></div>
+
+          </div>
+        </div>
+
+        <div class="map-footer">
+          <p><span aria-hidden="true">☝</span> Toque nos lugares para explorar a cidade</p>
+          <button class="text-button" id="reset-progress" type="button">Recomeçar aventura</button>
+        </div>
+      </section>
+
+      <section class="impact-dashboard" aria-labelledby="impact-title">
+        <div class="dashboard-heading">
+          <p class="toolbar-kicker">Efeito das escolhas</p>
+          <h2 id="impact-title">Como está a BioCity?</h2>
+        </div>
+
+        <div class="indicators">
+          <article class="indicator indicator-nature">
+            <div class="indicator-icon" aria-hidden="true">🌿</div>
+            <div class="indicator-content">
+              <div class="indicator-label"><span>Ciclos da natureza</span><strong id="nature-value">4/10</strong></div>
+              <div class="meter" role="progressbar" aria-label="Ciclos da natureza" aria-valuemin="0" aria-valuemax="10" aria-valuenow="4">
+                <span id="nature-meter"></span>
+              </div>
+            </div>
+          </article>
+
+          <article class="indicator indicator-community">
+            <div class="indicator-icon" aria-hidden="true">🤝</div>
+            <div class="indicator-content">
+              <div class="indicator-label"><span>Bem-estar coletivo</span><strong id="community-value">4/10</strong></div>
+              <div class="meter" role="progressbar" aria-label="Bem-estar coletivo" aria-valuemin="0" aria-valuemax="10" aria-valuenow="4">
+                <span id="community-meter"></span>
+              </div>
+            </div>
+          </article>
+
+          <article class="indicator indicator-resources">
+            <div class="indicator-icon" aria-hidden="true">↻</div>
+            <div class="indicator-content">
+              <div class="indicator-label"><span>Uso dos recursos</span><strong id="resources-value">4/10</strong></div>
+              <div class="meter" role="progressbar" aria-label="Uso dos recursos" aria-valuemin="0" aria-valuemax="10" aria-valuenow="4">
+                <span id="resources-meter"></span>
+              </div>
+            </div>
+          </article>
+        </div>
+      </section>
+    </main>
+
+    <footer class="app-footer">
+      <p>Protótipo educativo · nenhum dado pessoal é coletado</p>
+      <p id="mission-count">0 de 6 lugares concluídos</p>
+    </footer>
+  </div>
+
+  <dialog class="interior-dialog" id="interior-dialog" aria-labelledby="interior-title">
+    <div class="interior-shell">
+      <header class="interior-header">
+        <button class="interior-back" id="interior-back" type="button" hidden>
+          <span aria-hidden="true">←</span> Voltar aos cômodos
+        </button>
+        <div class="interior-heading">
+          <p class="toolbar-kicker" id="interior-eyebrow">Primeira parada</p>
+          <h2 id="interior-title">Minha Casa</h2>
+          <p id="interior-description">Escolha um cômodo para explorar.</p>
+        </div>
+        <button class="dialog-close" id="close-interior" type="button" aria-label="Voltar ao mapa">×</button>
+      </header>
+
+      <section class="interior-view house-overview" id="house-overview">
+        <div class="dollhouse-toolbar">
+          <div>
+            <span class="stage-chip" id="overview-stage-chip">Etapa 1 · Explore a casa</span>
+            <h3 id="overview-heading">Em qual cômodo você quer entrar?</h3>
+            <p id="overview-text">Observe a casa por dentro e toque em um dos cômodos iluminados.</p>
+          </div>
+          <div class="house-progress-chip" id="house-progress-chip">Cômodos concluídos: 0/4</div>
+        </div>
+
+        <p class="scene-drag-hint"><span aria-hidden="true">↔</span> Arraste a imagem para os lados para ver tudo</p>
+
+        <!-- Visão geral do lugar ativo: a imagem e os botões dos ambientes são montados por js/app.js -->
+        <div class="house-image-scroller" id="overview-scroller" tabindex="0" role="region" aria-label="Casa em corte frontal com quarto, banheiro, sala e cozinha; em telas pequenas, arraste para os lados">
+          <div class="house-image-scene" id="overview-scene">
+            <img class="house-image-art" id="overview-art" src="assets/rooms/casa/casa_corte_1920x1080.png" alt="Casa em corte frontal: quarto e banheiro em cima, sala e cozinha embaixo" draggable="false">
+          </div>
+        </div>
+
+        <p class="dollhouse-tip"><span aria-hidden="true">☝</span> <span id="overview-tip">Os quatro cômodos estão disponíveis. Escolha onde deseja explorar.</span></p>
+      </section>
+
+      <section class="interior-view living-view image-room-view" id="image-room-view" hidden>
+        <div class="kitchen-guide living-guide">
+          <span class="stage-chip">Etapa 2 · Observe</span>
+          <p id="image-room-guide">Encontre os <strong>quatro pontos luminosos</strong> e descubra suas conexões com a bioeconomia.</p>
+          <p class="scene-drag-hint"><span aria-hidden="true">↔</span> Arraste a imagem para os lados para ver tudo</p>
+        </div>
+
+        <div class="living-layout image-room-layout">
+          <div class="living-scroller image-room-scroller" id="image-room-scroller" tabindex="0" role="region">
+            <div class="living-scene single-image-room-scene" id="single-image-room-scene" role="group">
+              <img class="single-image-room-art" id="image-room-art" src="assets/rooms/sala/sala_1920x1080.png" alt="" draggable="false">
+              <div class="flat-hotspot-layer" id="image-room-hotspots"></div>
+            </div>
+          </div>
+
+          <aside class="discovery-panel living-discovery-panel" id="image-room-discovery-panel" aria-label="Painel interativo do cômodo">
+            <div class="kitchen-exploration-panel" id="image-room-exploration-panel">
+              <button class="panel-toggle-button" id="image-room-panel-toggle" type="button" aria-expanded="true" aria-controls="image-room-panel-body">
+                Ocultar painel <span aria-hidden="true">›</span>
+              </button>
+
+              <div class="discovery-progress">
+                <div>
+                  <span>Descobertas</span>
+                  <strong id="image-room-discovery-count">0/4</strong>
+                </div>
+                <div class="discovery-meter" role="progressbar" id="image-room-discovery-meter" aria-label="Objetos descobertos" aria-valuemin="0" aria-valuemax="4" aria-valuenow="0">
+                  <span id="image-room-discovery-meter-fill"></span>
+                </div>
+              </div>
+
+              <div class="image-room-panel-body" id="image-room-panel-body">
+                <div class="discovery-message" id="image-room-discovery-message" aria-live="polite" tabindex="-1">
+                  <span class="discovery-message-icon" aria-hidden="true">🔎</span>
+                  <p class="selection-type" id="image-room-discovery-agency">Comece a investigar</p>
+                  <h3 id="image-room-discovery-title">O que existe por trás dos objetos?</h3>
+                  <p id="image-room-discovery-explanation">Os pontos luminosos revelam conexões com a bioeconomia.</p>
+                  <p class="adult-tag" id="image-room-discovery-adult" hidden>Com um adulto</p>
+                  <p class="discovery-action" id="image-room-discovery-action">Explore os quatro pontos antes de responder ao desafio.</p>
+                </div>
+
+                <ul class="discovery-list" id="image-room-discovery-list" aria-label="Lista de objetos encontrados"></ul>
+
+                <button class="primary-button kitchen-quiz-button" id="open-image-room-quiz" type="button" disabled>
+                  Explore 4 objetos para liberar
+                </button>
+              </div>
+            </div>
+
+            <section class="kitchen-inline-quiz" id="image-room-inline-quiz" aria-labelledby="image-room-question" hidden>
+              <div class="inline-quiz-topline">
+                <button class="inline-back-button" id="image-room-back-to-discoveries" type="button">
+                  <span aria-hidden="true">←</span> Rever objetos
+                </button>
+                <span class="inline-question-progress" id="image-room-question-progress">Pergunta 1 de 2</span>
+              </div>
+
+              <div class="inline-quiz-heading">
+                <span class="discovery-message-icon" aria-hidden="true">💡</span>
+                <p class="selection-type" id="image-room-quiz-label">Desafio do cômodo</p>
+                <h3 id="image-room-question"></h3>
+              </div>
+
+              <div class="inline-choice-list" id="image-room-choice-list"></div>
+
+              <div class="inline-quiz-feedback" id="image-room-quiz-feedback" hidden tabindex="-1">
+                <strong id="image-room-quiz-feedback-title"></strong>
+                <p id="image-room-quiz-feedback-copy"></p>
+                <div class="impact-chips" id="image-room-quiz-impact-chips"></div>
+              </div>
+
+              <div class="inline-quiz-actions">
+                <button class="secondary-button" id="image-room-quiz-retry" type="button" hidden>Tentar novamente</button>
+                <button class="primary-button" id="image-room-quiz-next" type="button" hidden>Próxima pergunta</button>
+              </div>
+            </section>
+          </aside>
+        </div>
+      </section>
+    </div>
+  </dialog>
+
+  <dialog class="game-dialog" id="mission-dialog" aria-labelledby="mission-title">
+    <div class="dialog-shell">
+      <button class="dialog-close" id="close-mission" type="button" aria-label="Fechar missão">×</button>
+      <div class="mission-heading">
+        <span class="mission-location" id="mission-location"></span>
+        <h2 id="mission-title"></h2>
+        <p id="mission-intro"></p>
+      </div>
+
+      <div class="mission-concept" id="mission-concept"></div>
+
+      <section class="challenge" aria-labelledby="challenge-question">
+        <p class="challenge-label" id="challenge-label">Sua decisão</p>
+        <h3 id="challenge-question"></h3>
+        <div class="choice-list" id="choice-list"></div>
+      </section>
+
+      <div class="feedback-panel" id="feedback-panel" hidden tabindex="-1">
+        <p class="feedback-title" id="feedback-title"></p>
+        <p id="feedback-copy"></p>
+        <div class="impact-chips" id="impact-chips"></div>
+      </div>
+
+      <div class="dialog-actions">
+        <button class="secondary-button" id="try-again" type="button" hidden>Tentar outra escolha</button>
+        <button class="primary-button" id="finish-mission" type="button" hidden>Voltar à cidade</button>
+      </div>
+    </div>
+  </dialog>
+
+  <dialog class="help-dialog" id="help-dialog" aria-labelledby="help-title">
+    <div class="dialog-shell compact-dialog">
+      <button class="dialog-close" id="close-help" type="button" aria-label="Fechar instruções">×</button>
+      <p class="toolbar-kicker">Como jogar</p>
+      <h2 id="help-title">Descubra a bioeconomia perto de você</h2>
+      <ol class="help-steps">
+        <li><span>1</span><p>Escolha um local no mapa e entre nele.</p></li>
+        <li><span>2</span><p>Selecione um ambiente, como a cozinha da casa.</p></li>
+        <li><span>3</span><p>Toque nos objetos luminosos para descobrir suas conexões.</p></li>
+        <li><span>4</span><p>Depois de explorar, responda ao desafio e leia o que acontece com cada escolha.</p></li>
+      </ol>
+      <button class="primary-button" id="understood-help" type="button">Entendi, vamos explorar</button>
+    </div>
+  </dialog>
+
+  <noscript>
+    <div class="noscript-message">O BioCity precisa do JavaScript ativado para exibir o mapa interativo.</div>
+  </noscript>
+</body>
+</html>
